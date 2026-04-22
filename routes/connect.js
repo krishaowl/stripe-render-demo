@@ -10,20 +10,26 @@ router.get('/', (req, res) => {
 // Create a connected Express account and redirect to Stripe onboarding
 router.post('/onboard', async (req, res) => {
   try {
+    console.log('BASE_URL:', process.env.BASE_URL);
+    console.log('Creating connected account...');
     const account = await stripe.accounts.create({ type: 'express' });
+    console.log('Account created:', account.id);
     store.connectedAccountId = account.id;
 
+    console.log('Creating account link...');
     const accountLink = await stripe.accountLinks.create({
       account: account.id,
       refresh_url: `${process.env.BASE_URL}/connect/refresh`,
       return_url: `${process.env.BASE_URL}/connect/complete`,
       type: 'account_onboarding',
     });
+    console.log('Account link created');
 
     res.redirect(accountLink.url);
   } catch (err) {
     console.error('Connect onboard error:', err.message);
-    res.status(500).send('Failed to start onboarding.');
+    console.error('Full error:', JSON.stringify(err, null, 2));
+    res.status(500).send(`Failed: ${err.message}`);
   }
 });
 
