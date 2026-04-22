@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSplit — Book Events</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>EventSplit</h1>
+      <nav>
+        <a href="/">Events</a>
+        <a href="/connect">Provider Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (!connectedAccountId) { %>
+      <div class="banner warning">
+        No provider connected yet.
+        <a href="/connect">Onboard a provider</a> before booking.
+      </div>
+    <% } %>
+
+    <h2>Upcoming Events</h2>
+    <div class="events-grid">
+      <% events.forEach(event => { %>
+        <div class="card">
+          <img src="<%= event.image %>" alt="<%= event.title %>" />
+          <div class="card-body">
+            <h3><%= event.title %></h3>
+            <p><%= event.description %></p>
+            <div class="card-footer">
+              <span class="price">$<%= (event.price / 100).toFixed(2) %></span>
+              <form action="/checkout/create" method="POST">
+                <input type="hidden" name="eventId" value="<%= event.id %>" />
+                <input type="email" name="customerEmail" placeholder="Your email" required />
+                <button type="submit" <% if (!connectedAccountId) { %>disabled<% } %>>
+                  Book Now
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <section class="split-info">
+      <h3>How Payment Splitting Works</h3>
+      <div class="split-diagram">
+        <div class="split-box">Customer pays <strong>100%</strong></div>
+        <div class="split-arrow">→</div>
+        <div class="split-box">Provider receives <strong>85%</strong></div>
+        <div class="split-arrow">+</div>
+        <div class="split-box">Platform keeps <strong>15%</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>POC Demo — Stripe test mode · No real charges</p>
+    </div>
+  </footer>
+</body>
+</html>

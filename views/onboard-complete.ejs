@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboarding Complete — EventSplit</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>EventSplit</h1>
+      <nav>
+        <a href="/">Events</a>
+        <a href="/connect">Provider Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="text-align:center; padding-top:48px;">
+    <div style="font-size:48px;">✓</div>
+    <h2>Provider Onboarding Complete</h2>
+    <p>Connected account: <code><%= connectedAccountId %></code></p>
+    <p>The event provider can now receive payments with automatic splitting.</p>
+    <a href="/" class="btn-primary" style="display:inline-block; margin-top:24px;">Browse Events</a>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>POC Demo — Stripe test mode · No real charges</p>
+    </div>
+  </footer>
+</body>
+</html>

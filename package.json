@@ -1,0 +1,17 @@
+{
+  "name": "poc-event-booking",
+  "version": "1.0.0",
+  "description": "POC: Event booking platform with Stripe Connect payment splitting and SendGrid emails",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "stripe": "^14.25.0",
+    "@sendgrid/mail": "^8.1.3"
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed — EventSplit</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>EventSplit</h1>
+      <nav>
+        <a href="/">Events</a>
+        <a href="/connect">Provider Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="text-align:center; padding-top:48px;">
+    <div style="font-size:48px;">🎉</div>
+    <h2>Booking Confirmed!</h2>
+    <% if (session) { %>
+      <div class="receipt">
+        <table>
+          <tr><td><strong>Event</strong></td><td><%= session.metadata?.eventTitle || 'Event' %></td></tr>
+          <tr><td><strong>Amount</strong></td><td>$<%= (session.amount_total / 100).toFixed(2) %></td></tr>
+          <tr><td><strong>Email</strong></td><td><%= session.customer_email || session.customer_details?.email || '—' %></td></tr>
+          <tr><td><strong>Status</strong></td><td><%= session.payment_status %></td></tr>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px;">A confirmation email will be sent shortly via SendGrid.</p>
+    <% } else { %>
+      <p>Your booking has been processed.</p>
+    <% } %>
+    <a href="/" class="btn-primary" style="display:inline-block; margin-top:24px;">Back to Events</a>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>POC Demo — Stripe test mode · No real charges</p>
+    </div>
+  </footer>
+</body>
+</html>

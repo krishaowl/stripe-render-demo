@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Onboarding — EventSplit</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>EventSplit</h1>
+      <nav>
+        <a href="/">Events</a>
+        <a href="/connect">Provider Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Provider Onboarding</h2>
+
+    <% if (connectedAccountId) { %>
+      <div class="banner success">
+        Connected account active: <code><%= connectedAccountId %></code>
+      </div>
+      <p>A provider is already connected. You can <a href="/">book events</a> now.</p>
+      <p>To onboard a different provider, click below (will replace the current one).</p>
+    <% } else { %>
+      <p>
+        Before customers can book events, an event provider must connect their
+        Stripe account. This uses <strong>Stripe Express Connect</strong> for a
+        streamlined onboarding experience.
+      </p>
+    <% } %>
+
+    <form action="/connect/onboard" method="POST" style="margin-top: 24px;">
+      <button type="submit" class="btn-primary">
+        <%= connectedAccountId ? 'Re-onboard Provider' : 'Start Provider Onboarding' %>
+      </button>
+    </form>
+
+    <section class="info-box" style="margin-top: 32px;">
+      <h3>What happens during onboarding?</h3>
+      <ol>
+        <li>Stripe creates an Express connected account.</li>
+        <li>The provider is redirected to Stripe's hosted onboarding form.</li>
+        <li>After completion, payments to the provider are enabled.</li>
+      </ol>
+      <p class="muted">In test mode, you can skip most fields or use test data.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>POC Demo — Stripe test mode · No real charges</p>
+    </div>
+  </footer>
+</body>
+</html>
